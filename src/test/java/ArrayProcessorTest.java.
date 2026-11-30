@@ -1,0 +1,19 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class ArrayProcessorTest {
+
+    private final ArrayProcessor processor = new ArrayProcessor();
+
+    // Issue #1: Statement Coverage (Bao phu lenh)
+    @Test
+    void testStatementCoverage_NullArray() {
+        assertEquals(0, processor.sumPositiveEven(null));
+    }
+
+    @Test
+    void testStatementCoverage_PositiveEvenElement() {
+        int[] input = {2};
+        assertEquals(2, processor.sumPositiveEven(input));
+    }
+}
