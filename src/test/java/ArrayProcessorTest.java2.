@@ -1,0 +1,40 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class ArrayProcessorTest {
+
+    private final ArrayProcessor processor = new ArrayProcessor();
+
+    // Issue #1: Statement Coverage (Bao phu lenh)
+    @Test
+    void testStatementCoverage_NullArray() {
+        assertEquals(0, processor.sumPositiveEven(null));
+    }
+
+    @Test
+    void testStatementCoverage_PositiveEvenElement() {
+        int[] input = {2};
+        assertEquals(2, processor.sumPositiveEven(input));
+    }
+
+    // Issue #2: Path Coverage (Bao phu duong di)
+    @Test
+    void testPathCoverage_EmptyArray_ZeroIterations() {
+        int[] input = {};
+        assertEquals(0, processor.sumPositiveEven(input));
+    }
+
+    @Test
+    void testPathCoverage_SingleOddOrNegative_IfFalse() {
+        int[] inputOdd = {3};
+        int[] inputNegativeEven = {-4};
+        assertEquals(0, processor.sumPositiveEven(inputOdd));
+        assertEquals(0, processor.sumPositiveEven(inputNegativeEven));
+    }
+
+    @Test
+    void testPathCoverage_MultipleElements_MixedBranches() {
+        int[] input = {2, 3, -4, 6};
+        assertEquals(8, processor.sumPositiveEven(input));
+    }
+}
